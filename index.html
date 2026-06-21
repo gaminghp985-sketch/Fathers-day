@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Papa!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Cute Animated Background Elements */
+        .bg-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .circle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            bottom: -50px;
+            animation: float Up 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Page Wrapper */
+        .page {
+            position: absolute;
+            width: 90%;
+            max-width: 500px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            transition: all 0.5s ease-in-out;
+            transform: translateX(100vw);
+            opacity: 0;
+        }
+
+        .page.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* --- PAGE 1: Welcome Panda --- */
+        #page1 {
+            background: #fff0f5;
+        }
+        .panda-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .panda-btn:hover {
+            transform: scale(1.05);
+        }
+        .panda-img {
+            width: 220px;
+            height: auto;
+        }
+        .click-text {
+            font-family: 'Fredoka One', cursive;
+            color: #ff4d94;
+            font-size: 22px;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- PAGE 2: The Letter --- */
+        #page2 {
+            justify-content: flex-start;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .letter-panda {
+            width: 100px;
+            margin-bottom: -10px;
+            z-index: 11;
+        }
+        .letter-box {
+            background: #fff;
+            border: 3px dashed #ff9999;
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+        }
+        .letter-box h2 {
+            text-align: center;
+            color: #cc0052;
+            margin-bottom: 15px;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* --- PAGE 3: Photo & I Love You --- */
+        .user-photo {
+            width: 100%;
+            max-height: 50%;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+        .final-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 32px;
+            color: #e6005c;
+            text-shadow: 2px 2px #ffb3d9;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        /* Universal Cute Button */
+        .next-btn {
+            margin-top: auto;
+            background: #ff4d94;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+            transition: 0.3s;
+        }
+        .next-btn:hover {
+            background: #e6005c;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="papa_meri_jan.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="bg-circles">
+        <div class="circle" style="width:40px; height:40px; left:10%; animation-delay:0s;"></div>
+        <div class="circle" style="width:60px; height:60px; left:30%; animation-delay:2s;"></div>
+        <div class="circle" style="width:30px; height:30px; left:70%; animation-delay:1s;"></div>
+        <div class="circle" style="width:50px; height:50px; left:85%; animation-delay:3s;"></div>
+    </div>
+
+    <div class="page active" id="page1">
+        <button class="panda-btn" onclick="startExperience()">
+            <img class="panda-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWp1cXN6OHI1Mms0Z3g5NmR4cm95Z3g4dm80N3g5am85M2RndXpxNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/EatwJcorfKVAQ/giphy.gif" alt="Cute Panda">
+            <div class="click-text">🐼 Click Me Here to Continue 🐼</div>
+        </button>
+    </div>
+
+    <div class="page" id="page2">
+        <img class="letter-panda" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbms1ODNndXpxbW56YW95N3I3bTB3dTh6Znd4ZmN3M3h5Z3g4dm80biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/13Co8eO7oV69mU/giphy.gif" alt="Panda Expression">
+        
+        <div class="letter-box">
+            <h2>Dear Papa ❤️</h2>
+            <p>पापा, आप दुनिया के सबसे बेस्ट पापा हो। थैंक यू सो मच हमेशा मेरा साथ देने के लिए और मुझे इतना प्यार करने के लिए। </p>
+            <br>
+            <p>आपकी हर डांट में भी मेरे लिए प्यार छुपा होता है, आज मैं जो कुछ भी हूँ बस आपकी वजह से हूँ। हैप्पी फादर्स डे पापा! आप हमेशा ऐसे ही मुस्कुराते रहो।</p>
+        </div>
+
+        <button class="next-btn" onclick="nextPage(3)">Next Page ✨</button>
+    </div>
+
+    <div class="page" id="page3">
+        <img class="user-photo" src="your-photo.jpg" alt="Papa and Me / Your Photo" onerror="this.src='https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=500';">
+        
+        <div class="final-text">❤️ I LOVE YOU PAPA ❤️</div>
+    </div>
+
+    <script>
+        // Function to start music and go to page 2
+        function startExperience() {
+            var music = document.getElementById('bg-music');
+            
+            // Play audio (Will trigger after click)
+            music.play().catch(function(error) {
+                console.log("Audio play failed, waiting for interaction: ", error);
+            });
+
+            nextPage(2);
+        }
+
+        // Navigation Function
+        function nextPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show target page
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+    </script>
+</body>
+</html>
